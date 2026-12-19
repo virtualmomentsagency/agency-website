@@ -817,3 +817,7 @@ html.leaving body > *:not(.curtain) { transition: opacity .35s var(--ease); opac
 .faq-acad__facts b { color: #fff; margin-right: 4px; }
 .faq-acad__links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .faq-acad .link-arrow { color: #fff; }
+
+/* tighten headline periods */
+.tdot { margin-left: -0.09em; }
+.tapo { margin: 0 -0.07em; }
