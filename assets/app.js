@@ -385,3 +385,26 @@
 
   onScroll();
 })();
+
+/* Headline punctuation: Plus Jakarta Sans leaves a wide gap before periods and straight apostrophes at display sizes; tighten them. */
+(function () {
+  function tidy(root) {
+    root.querySelectorAll("h1, h2, h3").forEach(function (h) {
+      if (h.dataset.tidy) return; h.dataset.tidy = "1";
+      var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var s = t.nodeValue;
+        if (!/\w[.'\u2019]/.test(s)) return;
+        var frag = document.createDocumentFragment(), parts = s.split(/(?<=\w)(\.|['\u2019](?=\w))/);
+        parts.forEach(function (p) {
+          if (p === ".") { var d = document.createElement("span"); d.className = "tdot"; d.textContent = "."; frag.appendChild(d); }
+          else if (p === "'" || p === "\u2019") { var a = document.createElement("span"); a.className = "tapo"; a.textContent = "\u2019"; frag.appendChild(a); }
+          else if (p) frag.appendChild(document.createTextNode(p));
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tidy(document); }); else tidy(document);
+})();
