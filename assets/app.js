@@ -215,7 +215,7 @@
       slides.forEach(function (s, n) { s.classList.toggle("is-active", n === i); s.setAttribute("aria-hidden", n === i ? "false" : "true"); });
       dots.forEach(function (d, n) { $(".dot", d).classList.toggle("is-active", n === i); });
     }
-    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(i + 1); }, 7000); }
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(i + 1); }, 5000); }
     var prev = $("[data-prev]", root), next = $("[data-next]", root);
     prev && prev.addEventListener("click", function () { go(i - 1); restart(); });
     next && next.addEventListener("click", function () { go(i + 1); restart(); });
